@@ -158,7 +158,7 @@ h1{margin:4px 0 0;font-family:var(--f-num);font-weight:500;font-size:34px;line-h
 (function(){
   var CFG = window.GH_CONFIG || {};
   var API = CFG.API_URL || '', BASE = CFG.INVITE_BASE || location.href.replace(/dashboard\.html.*$/, '');
-  var EVENT_DAY = Date.UTC(2026,10,25), DEADLINE = Date.UTC(2026,10,20);
+  var EVENT_DAY = Date.UTC(2026,10,25), DEADLINE = Date.UTC(2026,10,24);
   var $ = function(id){ return document.getElementById(id); };
   var KEY = 'private_edit_admin_token', token = '', data = null, filter = 'all', openMark = null, timer = null;
 
@@ -170,7 +170,7 @@ h1{margin:4px 0 0;font-family:var(--f-num);font-weight:500;font-size:34px;line-h
   function fmt(ts){ if(!ts) return ''; var d=new Date(new Date(ts).getTime()+9*3600e3); var p=function(n){return (n<10?'0':'')+n;}; return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes()); }
   function linkFor(g){ return BASE + '?g=' + encodeURIComponent(g.code); }
   function dmFor(g){
-    return '안녕하세요 ' + g.name + '님, 시티브리즈·아티드입니다.\n11월 25일(수) 저녁 한남 플래그십에서 열리는 연말 초청 행사 THE PRIVATE EDIT에 모시고 싶어 초대장을 보내드려요.\n아래 링크에서 11월 20일(금)까지 참석 여부를 알려 주세요.\n' + linkFor(g);
+    return '안녕하세요 ' + g.name + '님, 시티브리즈·아티드입니다.\n11월 25일(수) 저녁 한남 플래그십에서 열리는 연말 초청 행사 THE PRIVATE EDIT에 모시고 싶어 초대장을 보내드려요.\n아래 링크에서 11월 24일(화)까지 참석 여부를 알려 주세요.\n' + linkFor(g);
   }
   function copy(text, okMsg){
     var done=function(){ toast(okMsg); };
@@ -218,7 +218,7 @@ h1{margin:4px 0 0;font-family:var(--f-num);font-weight:500;font-size:34px;line-h
     $('stack').innerHTML = '<span class="sw-yes" style="width:'+(yes.length/total*100)+'%"></span><span class="sw-no" style="width:'+(no.length/total*100)+'%"></span><span class="sw-wait" style="width:'+(wait.length/total*100)+'%"></span>';
     $('goal1').innerHTML = '메인 게스트 목표 15명 중 <b>' + yes.length + '명</b> 참석' + (umYes.length ? ' (명단 밖 참석 ' + umYes.length + '명 별도)' : '');
     $('goal2').innerHTML = '동반 포함 <b>' + (yes.length + comp + umHead) + '명</b> / 최대 30명';
-    $('meta').textContent = '행사 11/25(수) 18:00 · ' + (ev > 0 ? 'D-' + ev : ev === 0 ? 'D-DAY' : '종료') + ' · 회신 마감 11/20(금) · ' + fmt(data.now) + ' 기준';
+    $('meta').textContent = '행사 11/25(수) 18:00 · ' + (ev > 0 ? 'D-' + ev : ev === 0 ? 'D-DAY' : '종료') + ' · 회신 마감 11/24(화) · ' + fmt(data.now) + ' 기준';
 
     Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
       var f = c.dataset.f, n = f==='all' ? rows.length : f==='Y' ? yes.length : f==='N' ? no.length : wait.length;

@@ -250,10 +250,10 @@ footer .b{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--mute)}
   <section class="section band" aria-labelledby="h-date">
     <div class="eyebrow" id="h-date">Date</div>
     <div class="when-big">2026년 11월 25일 수요일<span>오후 6시 – 9시</span></div>
-    <div class="cal" role="img" aria-label="2026년 11월 달력. 25일 행사, 20일 회신 마감">
+    <div class="cal" role="img" aria-label="2026년 11월 달력. 25일 행사, 24일 회신 마감">
       <div class="cal-h"><span class="m">November</span><span class="y">2026</span></div>
       <div class="grid" id="calGrid"></div>
-      <div class="cal-legend"><span><i class="dot"></i>행사 25일(수)</span><span><i class="bar"></i>회신 마감 20일(금)</span></div>
+      <div class="cal-legend"><span><i class="dot"></i>행사 25일(수)</span><span><i class="bar"></i>회신 마감 24일(화)</span></div>
     </div>
     <div class="dday" id="dday"><span>행사까지</span><b>D-12</b></div>
   </section>
@@ -315,14 +315,14 @@ footer .b{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--mute)}
         <li>이 초대장은 받으신 분과 동반 1인만 사용하실 수 있습니다.</li>
         <li>체크인 때 게스트 리스트로 성함을 확인합니다.</li>
         <li>초대장 링크는 다른 분께 전하지 말아 주세요.</li>
-        <li>준비를 위해 11월 20일(금)까지 참석 여부를 알려 주세요.</li>
+        <li>준비를 위해 11월 24일(화)까지 참석 여부를 알려 주세요.</li>
       </ul>
     </div>
   </section>
 
   <!-- RSVP -->
   <section class="section rsvp band" aria-labelledby="h-rsvp" id="rsvp">
-    <div class="eyebrow">Kindly reply by Nov. 20</div>
+    <div class="eyebrow">Kindly reply by Nov. 24</div>
     <div class="rsvp-title" id="h-rsvp">R.S.V.P.</div>
 
     <form id="rsvpForm" novalidate>
@@ -390,7 +390,7 @@ footer .b{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--mute)}
     var first = new Date(Date.UTC(2026,10,1)).getUTCDay();
     for (var i=0;i<first;i++) h += '<div></div>';
     for (var d=1; d<=30; d++){
-      var col = (first + d - 1) % 7, cls = 'd' + (col===0?' sun':'') + (d===25?' ev':'') + (d===20?' dl':'');
+      var col = (first + d - 1) % 7, cls = 'd' + (col===0?' sun':'') + (d===25?' ev':'') + (d===24?' dl':'');
       h += '<div class="'+cls+'">' + (d===25 ? '<i>'+d+'</i>' : d) + '</div>';
     }
     g.innerHTML = h;
