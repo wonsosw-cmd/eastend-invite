@@ -62,7 +62,6 @@ function tabOf_(ss, name, head) {
   if (!sh) {
     sh = ss.insertSheet(name);
     sh.appendRow(head); sh.setFrozenRows(1);
-    if (name === BS.rsvp) sh.getRange('E:E').setNumberFormat('@');
   }
   return sh;
 }
@@ -133,7 +132,8 @@ function rsvpsBs_(ss) {
   return sh.getRange(2, 1, n - 1, BS.rhead.length).getValues().map(function (r) {
     var t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
     return { ts: t, code: String(r[1]).trim(), listed: String(r[2]), name: String(r[3]),
-             hasPhone: String(r[4]).trim() !== '', attend: String(r[5]), time: String(r[6]), via: String(r[7]) };
+             hasPhone: String(r[4]).trim() !== '', attend: String(r[5]),
+             time: r[6] instanceof Date ? Utilities.formatDate(r[6], 'Asia/Seoul', 'HH:mm') : String(r[6]), via: String(r[7]) };
   });
 }
 
@@ -356,7 +356,8 @@ function saveBs_(ss, b) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone, attend, time, via]);
+    // 방문 시간 · 연락처는 글자로(시트가 16:30을 시각으로 바꾸지 않게)
+    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone ? "'" + phone : '', attend, time ? "'" + time : '', via]);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   var synced = false;
