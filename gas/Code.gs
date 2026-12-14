@@ -356,8 +356,8 @@ function saveBs_(ss, b) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    // 방문 시간 · 연락처는 글자로(시트가 16:30을 시각으로 바꾸지 않게)
-    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone ? "'" + phone : '', attend, time ? "'" + time : '', via]);
+    // 방문 시간은 글자로(시트가 16:30을 시각으로 바꾸지 않게). 연락처는 하이픈이 있어 그대로 글자
+    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone, attend, time ? "'" + time : '', via]);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   var synced = false;
