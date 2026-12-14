@@ -1,12 +1,18 @@
 /**
- * THE PRIVATE EDIT 초청 회신 API (이스트엔드 영업마케팅실)
+ * 이스트엔드 초청 회신 API (영업마케팅실)
+ *  [THE PRIVATE EDIT 11.25 — ev 없음]
  *  - 초대장(GitHub Pages)  → doPost action=rsvp     : 참석/미참석 회신 저장
  *  - 초대장                → doGet  action=guest    : 개인 링크 코드로 이름·이전 회신 조회
  *  - 대시보드              → doGet  action=list     : 명단 + 회신 전체 (관리자 토큰)
  *  - 대시보드              → doPost action=set      : 담당자가 DM으로 받은 회신을 직접 표시 (관리자 토큰)
  *  - 이 PC 스크립트        → doPost action=import   : 명단 넣기/바꾸기 (관리자 토큰) + 마케팅팀 시트에 개인 링크 쓰기
- * 회신(참석/미참석·동반)은 마케팅팀 시트 '인플루언서 초청' 표의 「참석 여부」「참여 인원」에도 바로 적는다.
- * 데이터는 setup()이 만든 비공개 스프레드시트에만 저장한다(시트 ID = 스크립트 속성 SPREADSHEET_ID).
+ *  [브리즈 서울 12.23 — ev=bs]
+ *  - 같은 action(guest · rsvp · list · import · purgeTest)에 ev=bs 를 붙인다.
+ *  - 회신 = 참석/미참석 · 방문 시간(30분 단위) · 이름 · 연락처. 비공개 시트 「회신_BS1223」에 쌓고,
+ *    마케팅팀 시트 「브리즈서울(12/23)」 탭의 같은 줄(URL로 찾음) 「초대장 링크」 오른쪽 네 칸
+ *    (참석 여부 · 방문 시간 · 회신 이름 · 연락처)에 최신 회신을 적는다.
+ *  - 연락처는 시트에만 적고 API 응답으로 돌려주지 않는다.
+ * 데이터는 setup()이 만든 비공개 스프레드시트에 저장한다(시트 ID = 스크립트 속성 SPREADSHEET_ID).
  * 관리자 토큰 원문은 코드에 없다. SHA-256 해시만 둔다.
  */
 var GUEST_SHEET = '명단';
@@ -18,6 +24,16 @@ var SHEET_TITLE = 'THE PRIVATE EDIT 11.25 초청 회신 (비공개)';
 var MKT_ID = '1XoLURnQZmwYM-TuB8hJfuIjNiM9LWPI3J9-aaDPDMKM';   // 시티브리즈_마케팅팀
 var MKT_GID = 2033474354;                                        // '인플루언서 초청' 탭
 var MKT_TAB = '인플루언서 초청';
+
+var BS = {
+  guest: '명단_BS1223',
+  rsvp: '회신_BS1223',
+  rhead: ['회신시각', '코드', '명단 이름', '이름', '연락처', '참석', '방문시간', '경로'],
+  tab: '브리즈서울(12/23)',
+  gid: 539742302,
+  out: ['참석 여부', '방문 시간', '회신 이름', '연락처'],
+  times: ['15:00', '15:30', '16:00', '16:30', '17:00', '17:30']
+};
 
 /** 처음 한 번 실행: 비공개 시트 만들기(이미 있으면 탭만 점검) */
 function setup() {
@@ -38,6 +54,17 @@ function ensureSheets_(ss) {
     var s = ss.getSheetByName(n);
     if (s && ss.getSheets().length > 2) ss.deleteSheet(s);
   });
+}
+
+/** 탭이 없으면 만들고 머리줄을 넣는다 */
+function tabOf_(ss, name, head) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(head); sh.setFrozenRows(1);
+    if (name === BS.rsvp) sh.getRange('E:E').setNumberFormat('@');
+  }
+  return sh;
 }
 
 function book_() {
@@ -69,8 +96,15 @@ function handleOf_(url) {
   return m ? m[1].toLowerCase() : '';
 }
 
-function guests_(ss) {
-  var sh = ss.getSheetByName(GUEST_SHEET), n = sh.getLastRow();
+/** URL 비교용: 프로토콜 · www · m. · 끝의 / · 물음표 뒤를 뗀다 */
+function normUrl_(u) {
+  return String(u || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^(www\.|m\.)/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+}
+
+function guests_(ss, sheetName) {
+  var sh = ss.getSheetByName(sheetName || GUEST_SHEET);
+  if (!sh) return [];
+  var n = sh.getLastRow();
   if (n < 2) return [];
   return sh.getRange(2, 1, n - 1, GUEST_HEAD.length).getValues()
     .filter(function (r) { return String(r[1]).trim() !== ''; })
@@ -90,6 +124,19 @@ function rsvps_(ss) {
   });
 }
 
+/** 브리즈 서울 회신(연락처는 빼고 돌려준다) */
+function rsvpsBs_(ss) {
+  var sh = ss.getSheetByName(BS.rsvp);
+  if (!sh) return [];
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, BS.rhead.length).getValues().map(function (r) {
+    var t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
+    return { ts: t, code: String(r[1]).trim(), listed: String(r[2]), name: String(r[3]),
+             hasPhone: String(r[4]).trim() !== '', attend: String(r[5]), time: String(r[6]), via: String(r[7]) };
+  });
+}
+
 function latestFor_(list, code) {
   var last = null;
   list.forEach(function (x) { if (x.code === code) last = x; });
@@ -100,17 +147,23 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     var ss = book_();
+    var bs = p.ev === 'bs';
     if (p.action === 'guest') {
       var code = String(p.g || '').trim();
       if (!code) return out_({ ok: false, msg: 'no code' });
-      var g = guests_(ss).filter(function (x) { return x.code === code; })[0];
+      var g = guests_(ss, bs ? BS.guest : GUEST_SHEET).filter(function (x) { return x.code === code; })[0];
       if (!g) return out_({ ok: false, msg: 'not found' });
+      if (bs) {
+        var lb = latestFor_(rsvpsBs_(ss), code);
+        return out_({ ok: true, name: g.name, no: g.no, rsvp: lb ? { attend: lb.attend, time: lb.time } : null });
+      }
       var last = latestFor_(rsvps_(ss), code);
       var has = last && last.attend !== 'CLEAR';
       return out_({ ok: true, name: g.name, no: g.no, rsvp: has ? { attend: last.attend, companions: last.companions } : null });
     }
     if (p.action === 'list') {
       if (!isAdmin_(p.token)) return out_({ ok: false, msg: 'auth' });
+      if (bs) return out_({ ok: true, guests: guests_(ss, BS.guest), responses: rsvpsBs_(ss), now: new Date().toISOString() });
       return out_({ ok: true, guests: guests_(ss), responses: rsvps_(ss), now: new Date().toISOString() });
     }
     return out_({ ok: false, msg: 'unknown action' });
@@ -124,7 +177,8 @@ function doPost(e) {
   try {
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var ss = book_();
-    if (b.action === 'rsvp') return out_(saveRsvp_(ss, b, false));
+    var bs = b.ev === 'bs';
+    if (b.action === 'rsvp') return out_(bs ? saveBs_(ss, b) : saveRsvp_(ss, b, false));
     if (b.action === 'set') {
       if (!isAdmin_(b.token)) return out_({ ok: false, msg: 'auth' });
       return out_(saveRsvp_(ss, b, true));
@@ -132,12 +186,12 @@ function doPost(e) {
     if (b.action === 'import') {
       if (!isAdmin_(b.token)) return out_({ ok: false, msg: 'auth' });
       lock.waitLock(20000);
-      return out_(importGuests_(ss, b.rows || [], String(b.base || '')));
+      return out_(bs ? importBs_(ss, b.rows || [], String(b.base || '')) : importGuests_(ss, b.rows || [], String(b.base || '')));
     }
     if (b.action === 'purgeTest') {
       if (!isAdmin_(b.token)) return out_({ ok: false, msg: 'auth' });
       lock.waitLock(20000);
-      return out_(purgeTest_(ss));
+      return out_(bs ? purgeTestBs_(ss) : purgeTest_(ss));
     }
     return out_({ ok: false, msg: 'unknown action' });
   } catch (err) {
@@ -274,4 +328,132 @@ function syncMkt_(guests, code, attend, comp) {
 function checkMkt() {
   var m = mkt_();
   Logger.log('머리줄 ' + (m.head + 1) + '행, 열(0부터) ' + JSON.stringify(m.col));
+}
+
+/* ---------- 브리즈 서울 12.23 (ev=bs) ---------- */
+
+function saveBs_(ss, b) {
+  var attend = b.attend === 'Y' ? 'Y' : b.attend === 'N' ? 'N' : '';
+  if (!attend) return { ok: false, msg: '참석 여부를 골라 주세요.' };
+  var time = '', name = clean_(b.name, 30), phone = '';
+  if (attend === 'Y') {
+    time = String(b.time || '');
+    if (BS.times.indexOf(time) < 0) return { ok: false, msg: '방문 시간을 골라 주세요.' };
+    if (!name) return { ok: false, msg: '이름을 적어 주세요.' };
+    phone = String(b.phone || '').replace(/[^0-9]/g, '');
+    if (!/^01[016789][0-9]{7,8}$/.test(phone)) return { ok: false, msg: '연락처를 확인해 주세요.' };
+    phone = phone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+  }
+  var guests = guests_(ss, BS.guest), code = String(b.g || '').trim(), listed = '', via = '';
+  if (code) {
+    var g = guests.filter(function (x) { return x.code === code; })[0];
+    if (!g) return { ok: false, msg: '초대 링크를 다시 확인해 주세요.' };
+    listed = g.name; via = '개인 링크';
+  } else {
+    if (!name) return { ok: false, msg: '이름을 적어 주세요.' };
+    via = '링크 없이 입력';
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone, attend, time, via]);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  var synced = false;
+  if (code) { try { synced = syncBs_(guests, code, attend, time, name, phone); } catch (x) { Logger.log('브리즈서울 탭 반영 실패: ' + x); } }
+  return { ok: true, matched: !!code, synced: synced };
+}
+
+/** 「브리즈서울(12/23)」 탭: 「후보 여부」와 「초대장 링크」가 같이 있는 머리줄(여러 개)과 열 위치 */
+function bsTab_() {
+  var ss = SpreadsheetApp.openById(MKT_ID);
+  var sh = ss.getSheets().filter(function (x) { return x.getSheetId() === BS.gid; })[0] || ss.getSheetByName(BS.tab);
+  if (!sh) throw new Error('「' + BS.tab + '」 탭을 못 찾음');
+  var nr = Math.min(sh.getLastRow(), 800), nc = Math.min(Math.max(sh.getLastColumn(), 1), 40);
+  var vals = sh.getRange(1, 1, nr, nc).getDisplayValues();
+  var heads = [], col = null;
+  for (var r = 0; r < nr; r++) {
+    var row = vals[r].map(function (v) { return String(v).replace(/\s+/g, ''); });
+    var link = row.indexOf('초대장링크'), cand = row.indexOf('후보여부');
+    if (link >= 0 && cand >= 0) {
+      heads.push(r);
+      if (!col) col = { link: link, url: row.indexOf('URL'), cand: cand };
+    }
+  }
+  if (!col || col.url < 0) throw new Error('「' + BS.tab + '」에서 「URL」 · 「초대장 링크」 머리줄을 못 찾음');
+  return { sh: sh, vals: vals, heads: heads, col: col };
+}
+
+/** 회신을 적는 네 칸(초대장 링크 오른쪽)의 머리 글자: 비어 있을 때만 쓴다 */
+function bsHeads_(t) {
+  t.heads.forEach(function (r) {
+    for (var i = 0; i < BS.out.length; i++) {
+      var c = t.sh.getRange(r + 1, t.col.link + 2 + i);
+      if (String(c.getDisplayValue()).trim() === '') c.setValue(BS.out[i]);
+    }
+  });
+}
+
+function bsRow_(t, url) {
+  var key = normUrl_(url);
+  if (!key) return 0;
+  for (var r = 0; r < t.vals.length; r++) {
+    if (t.heads.indexOf(r) >= 0) continue;
+    if (normUrl_(t.vals[r][t.col.url]) === key) return r + 1;
+  }
+  return 0;
+}
+
+function importBs_(ss, rows, base) {
+  if (!rows.length) return { ok: false, msg: 'no rows' };
+  var sh = tabOf_(ss, BS.guest, GUEST_HEAD);
+  var vals = rows.map(function (r) {
+    return [r.no || '', clean_(r.name, 40), clean_(r.followers, 20), clean_(r.url, 200),
+            clean_(r.manager, 20), clean_(r.code, 20), clean_(r.note, 100)];
+  });
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, GUEST_HEAD.length).clearContent();
+  sh.getRange(2, 1, vals.length, GUEST_HEAD.length).setValues(vals);
+  tabOf_(ss, BS.rsvp, BS.rhead);
+  SpreadsheetApp.flush();
+  var links = 0, missing = [];
+  if (base) {
+    var t = bsTab_();
+    bsHeads_(t);
+    rows.forEach(function (g) {
+      if (!g.code) return;
+      var r = bsRow_(t, g.url);
+      if (!r) { missing.push(g.no); return; }
+      t.sh.getRange(r, t.col.link + 1).setValue(base + (base.indexOf('?') >= 0 ? '&' : '?') + 'g=' + g.code);
+      links++;
+    });
+    SpreadsheetApp.flush();
+  }
+  return { ok: true, count: vals.length, links: links, missing: missing };
+}
+
+function syncBs_(guests, code, attend, time, name, phone) {
+  var g = guests.filter(function (x) { return x.code === code; })[0];
+  if (!g) return false;
+  var t = bsTab_(), r = bsRow_(t, g.url);
+  if (!r) return false;
+  var c0 = t.col.link + 2;
+  t.sh.getRange(r, c0, 1, 4).setNumberFormat('@').setValues([[attend === 'Y' ? '참석' : '미참석', time, name, phone]]);
+  SpreadsheetApp.flush();
+  return true;
+}
+
+function purgeTestBs_(ss) {
+  var sh = ss.getSheetByName(BS.rsvp);
+  if (!sh) return { ok: true, deleted: 0 };
+  var n = sh.getLastRow(), del = 0;
+  for (var r = n; r >= 2; r--) {
+    if (/^'?ZZTEST/.test(String(sh.getRange(r, 4).getValue()))) { sh.deleteRow(r); del++; }
+  }
+  return { ok: true, deleted: del };
+}
+
+/** 편집기에서 한 번 눌러 보는 점검용: 브리즈서울 탭 머리줄 · 열 위치 */
+function checkBs() {
+  var t = bsTab_();
+  Logger.log('머리줄 ' + t.heads.map(function (r) { return r + 1; }).join(',') + '행, 열(0부터) ' + JSON.stringify(t.col));
 }

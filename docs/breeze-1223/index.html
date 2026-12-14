@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브리즈 서울 연말 초청장 B</title>
+<meta name="description" content="12월 23일(수) 15:00–18:00 브리즈 서울 연말 초대">
+<meta property="og:title" content="BREEZE SEOUL · A Very Berry Winter">
+<meta property="og:description" content="12월 23일(수) 15:00–18:00, 브리즈 서울로 초대합니다">
+<meta property="og:image" content="https://wonsosw-cmd.github.io/eastend-invite/breeze-1223/og.png">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+</head><body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Parisienne&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: illustrated year-end card. A red-and-cream striped frame holds a cream card with a double red rule: curved main logo, "A Very Berry / Winter" (script + spaced serif caps), a single-ink line drawing of a ribboned strawberry cake on a cake stand (Breeze Seoul's own A Very Berry Cake) with the guest's name on a ribbon banner, then date and address. Below: letter, red duotone photos, menu-board info with line icons, calendar, entrance, a second striped card for R.S.V.P. One ink (Breeze Seoul Red) on cream throughout; single deliberate light world, not theme-switched. */
+:root{
+  --red:#DA291C;        /* Breeze Seoul Red · PANTONE 485 C = the only ink */
+  --deep:#96160F;       /* same ink, heavier (shadows of the duotone photos) */
+  --cream:#FBF5EA;      /* card stock */
+  --paper:#FFFBF3;      /* inner cards */
+  --ink:#4A1712;        /* body text: wine-dark, keeps the page one-colour */
+  --soft:#8A4A42;       /* secondary text */
+  --line:rgba(218,41,28,.28);
+  --f-display:"Gloock",Georgia,"Times New Roman",serif;
+  --f-script:"Parisienne","Snell Roundhand","Brush Script MT",cursive;
+  --f-ko:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --stripes:repeating-linear-gradient(90deg,var(--red) 0 13px,var(--cream) 13px 26px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--red)}
+body{margin:0;background:var(--stripes);color:var(--ink);font-family:var(--f-ko);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{max-width:100%}
+.sheet{max-width:460px;margin:0 auto;background:var(--cream);box-shadow:0 0 0 1px rgba(150,22,15,.25),0 30px 80px -30px rgba(74,23,18,.6)}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.demo{background:var(--deep);color:var(--cream);font-size:12px;letter-spacing:.02em;text-align:center;padding-block:8px;line-height:1.5}
+.lbl{font-family:var(--f-display);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.section{padding-block:56px;display:flex;flex-direction:column;gap:22px;border-top:1px solid var(--line)}
+.section h2{margin:0;font-size:21px;font-weight:700;line-height:1.45;text-wrap:balance;color:var(--red)}
+
+/* striped frame + card (cover, R.S.V.P.) */
+.frame{background:var(--stripes);padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--cream);box-shadow:inset 0 0 0 1px var(--red),inset 0 0 0 5px var(--cream),inset 0 0 0 6px var(--red);padding:30px 22px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--red)}
+
+/* COVER */
+.cover .logo{display:block;width:min(42%,150px);height:auto}
+.kicker{margin-top:20px;font-family:var(--f-display);font-size:15px;letter-spacing:.34em;margin-right:-.34em;line-height:1}
+.script{font-family:var(--f-script);font-weight:400;line-height:.95}
+.big{font-size:clamp(70px,22vw,92px);margin-top:2px}
+.invited{margin-top:10px;display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:11.5px;letter-spacing:.32em}
+.invited::before,.invited::after{content:"";width:22px;height:1px;background:var(--red)}
+.illust{position:relative;width:100%;margin:10px 0 0}
+.illust > img{display:block;width:100%;height:auto;aspect-ratio:360/268}
+.ribbon{position:relative;width:min(88%,300px);margin:-16px auto 0}
+.ribbon img{display:block;width:100%;height:auto;aspect-ratio:300/64}
+.ribbon span{position:absolute;left:14%;right:14%;top:14%;bottom:20%;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--cream);white-space:nowrap}
+.ribbon span i{font-family:var(--f-script);font-style:normal;font-size:21px;line-height:1}
+.ribbon span b{font-size:17px;font-weight:700}
+.ribbon span small{font-size:13.5px;font-weight:500}
+.ribbon span.long b{font-size:14px}
+.ribbon span.xlong b{font-size:12px}
+.mid{font-size:36px;margin-top:16px}
+.caps{font-family:var(--f-display);font-size:clamp(19px,5.6vw,23px);letter-spacing:.16em;margin-right:-.16em;line-height:1.2}
+.ko{margin:16px 0 0;font-size:15px;font-weight:500;line-height:1.65;color:var(--ink)}
+.foot{width:100%;margin-top:22px;padding-top:14px;border-top:1px solid var(--red);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.foot div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.foot .l{text-align:left}
+.foot .r{text-align:right}
+.foot b{font-family:var(--f-display);font-weight:400;font-size:17px;letter-spacing:.08em;line-height:1.2}
+.foot span{font-size:11.5px;line-height:1.5;color:var(--soft)}
+
+/* LETTER */
+.letter{border-top:0}
+.letter p{margin:0;font-size:15.5px;line-height:1.95}
+.letter b{font-weight:700;color:var(--red)}
+.letter .em{font-family:var(--f-ko);font-size:17px;font-weight:500;color:var(--red);line-height:1.7}
+.sparkle{display:block;width:44px;height:14px;margin:4px auto 0}
+
+/* SPACE (red duotone) */
+.gal{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:5/4;max-width:100%}
+.gal figure{margin:0;min-width:0;min-height:0;overflow:hidden;box-shadow:inset 0 0 0 1px var(--red)}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal .g3 img{object-position:50% 62%}
+.gal .g1{border-radius:999px 999px 0 0;grid-row:1/3}
+.cap{margin:0;font-size:13px;color:var(--soft);text-align:center}
+
+/* INFORMATION — menu board with line icons */
+.info{background:var(--paper);padding:28px 20px 22px;box-shadow:0 0 0 1px var(--red),0 0 0 5px var(--paper),0 0 0 6px var(--red);margin:6px;display:flex;flex-direction:column;gap:18px}
+.info-h{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.info-h .script{font-size:34px;color:var(--red)}
+.rows{margin:0;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:64px 1fr;gap:12px;padding-block:14px;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row dt{font-size:13px;font-weight:700;color:var(--red);padding-top:1px}
+.row dd{margin:0;min-width:0;font-size:15px;line-height:1.6}
+.nw{white-space:nowrap}
+.row .sub{font-size:13.5px;color:var(--soft)}
+.per{font-size:13.5px;font-weight:700;color:var(--red);margin-bottom:10px}
+.pay{margin:12px 0 0;font-size:13.5px;color:var(--ink);padding-top:10px;border-top:1px dashed var(--line)}
+.menu{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.menu li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center}
+.menu li > img{width:40px;height:40px;display:block}
+.menu li div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.menu b{font-weight:700}
+.menu i{font-style:normal;font-family:var(--f-display);font-size:13.5px;color:var(--soft)}
+.logos{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.logos img{display:block;width:auto;flex:none}
+.logos .lg-city{height:8.5px}
+.logos .lg-artid{height:10.5px}
+.logos svg{width:7px;height:7px;flex:none}
+
+/* DATE */
+.when-big{font-size:20px;font-weight:700;line-height:1.5}
+.when-big span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.cal{background:var(--paper);padding:20px 16px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;padding-inline:4px}
+.cal-h .m{font-family:var(--f-script);font-size:34px;line-height:1;color:var(--red)}
+.cal-h .y{font-family:var(--f-display);font-size:12px;letter-spacing:.24em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+.grid .dw{font-size:10.5px;font-weight:700;color:var(--soft);padding-bottom:6px}
+.grid .sun,.grid .hol{color:var(--red)}
+.grid .d{font-size:14px;height:36px;display:flex;align-items:center;justify-content:center;position:relative}
+.grid .d.ev{color:var(--cream)}
+.grid .d.ev::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--red)}
+.grid .d.ev i{position:relative;font-style:normal;font-weight:700}
+.grid .d.dl::after{content:"";position:absolute;bottom:3px;left:50%;width:14px;margin-left:-7px;height:2px;background:var(--deep)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;font-size:12px;color:var(--soft)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.bar{width:14px;height:2px;background:var(--deep)}
+.dday{display:flex;align-items:baseline;justify-content:center;gap:10px;font-size:13px;color:var(--soft)}
+.dday b{font-family:var(--f-display);font-weight:400;font-size:32px;color:var(--red);letter-spacing:.02em}
+
+/* PLACE */
+.pphoto{margin:0;box-shadow:inset 0 0 0 1px var(--red)}
+.pphoto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.place .nm{font-size:20px;font-weight:700;line-height:1.4;color:var(--red)}
+.place .addr{font-size:14.5px;color:var(--soft);user-select:all;margin-top:-16px}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:500;color:var(--red);background:var(--paper);box-shadow:inset 0 0 0 1px var(--red);padding:12px 6px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:46px}
+.btn:active{background:var(--red);color:var(--cream)}
+.btn:focus-visible,.choice:focus-visible,.slot:focus-visible,.submit:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+
+/* RSVP (second striped card) */
+.rsvp .card{gap:16px;align-items:stretch;text-align:left;padding:30px 20px 26px}
+.pleased{display:block;width:min(66%,230px);height:auto;margin:0 auto}
+.rsvp-title{font-family:var(--f-display);font-size:44px;line-height:1;letter-spacing:.04em;text-align:center}
+.rsvp-sub{margin:0;font-size:14px;color:var(--ink);text-align:center}
+.who{display:flex;align-items:baseline;gap:6px;font-size:21px;font-weight:700;color:var(--ink)}
+.who small{font-size:14.5px;font-weight:400;color:var(--soft)}
+.q{font-size:13px;letter-spacing:.04em;font-weight:700;color:var(--red)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{appearance:none;cursor:pointer;font:inherit;text-align:left;color:var(--red);background:var(--paper);border:1px solid var(--red);padding:15px 14px;display:flex;flex-direction:column;gap:2px;min-height:72px}
+.choice b{font-size:18px;font-weight:700}
+.choice span{font-size:12.5px;color:var(--soft)}
+.choice[aria-pressed="true"]{background:var(--red);color:var(--cream)}
+.choice[aria-pressed="true"] span{color:var(--cream)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{appearance:none;cursor:pointer;font-family:var(--f-display);font-size:19px;letter-spacing:.02em;color:var(--red);background:var(--paper);border:1px solid var(--red);min-height:50px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.slot[aria-pressed="true"]{background:var(--red);color:var(--cream)}
+.hint{font-size:12.5px;color:var(--soft)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--ink)}
+.field input{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--red);border-radius:0;padding:12px 12px;min-height:48px}
+.field input::placeholder{color:#B88E87}
+.field input:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+.err{font-size:13px;color:var(--deep);font-weight:500;min-height:0}
+.err:empty{display:none}
+.submit{appearance:none;cursor:pointer;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;border:0;padding:17px;background:var(--red);color:var(--cream)}
+.submit[disabled]{opacity:.35;cursor:default}
+.privacy{font-size:11.5px;color:var(--soft);line-height:1.6}
+.done{display:flex;flex-direction:column;gap:10px;padding:20px 16px;border:1px solid var(--red);background:var(--paper)}
+.done .big2{font-size:20px;font-weight:700;color:var(--red)}
+.done p{margin:0;font-size:14.5px;color:var(--ink)}
+.linkbtn{appearance:none;border:0;background:none;color:var(--red);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;align-self:flex-start}
+
+/* CLOSING */
+.closing{padding-block:48px 52px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.closing .script{font-size:40px;color:var(--red);margin-bottom:6px}
+.closing p{margin:0;font-size:16px;font-weight:500}
+.closing .sign{font-size:14px;color:var(--soft);letter-spacing:.04em}
+.closing img{display:block;width:min(40%,150px);height:auto;margin-top:20px}
+</style>
+
+<div class="sheet">
+  <div class="demo band" id="demoBar">내부 공유용 예시(B안 · 일러스트) · 이름은 예시이고, 회신을 눌러도 저장되지 않습니다</div>
+
+  <!-- COVER -->
+  <header class="cover frame">
+    <div class="card">
+      <img class="logo" src="img/bs_red.png" alt="BREEZE SEOUL COFFEE &amp; BAKERY" width="671" height="320">
+      <div class="kicker">A VERY BERRY</div>
+      <div class="script big" aria-hidden="true">Winter</div>
+      <div class="invited">YOU ARE INVITED</div>
+      <figure class="illust">
+        <img src="img/cake.svg" alt="테이블보를 덮은 원형 테이블 위, 케이크 스탠드에 올린 리본 · 딸기 케이크와 커피잔, 케이크 조각을 그린 빨간 선화" width="360" height="268">
+        <div class="ribbon"><img src="img/banner.svg" alt="" width="300" height="64"><span id="tagText"><i>To.</i><b class="guestName">홍예린</b><small>님</small></span></div>
+      </figure>
+      <div class="script mid" aria-hidden="true">to a sweet</div>
+      <div class="caps">WINTER AFTERNOON</div>
+      <p class="ko">맛있는 디저트와 케이크, 커피가 있는 공간으로<br>당신을 초대합니다.</p>
+      <div class="foot">
+        <div class="l"><b>23RD DEC.</b><span>WED · 15:00 – 18:00</span></div>
+        <div class="r"><b>BREEZE SEOUL</b><span>이태원로55가길 22<br>용산구, 서울</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LETTER -->
+  <section class="section letter band" aria-labelledby="h-letter">
+    <div class="lbl" id="h-letter">The Invitation</div>
+    <p>안녕하세요, 브리즈 서울입니다.<br>연말 겨울 시즌을 맞아 인플루언서 여러분을 모시는 초청 행사를 준비했습니다.</p>
+    <p>브리즈 서울에서는 달콤한 디저트와 정성껏 만든 케이크, 풍미 가득한 커피를 즐기실 수 있어요.</p>
+    <p>그리고 같은 공간에서 패션 브랜드 <b>시티브리즈(CITYBREEZE)</b>와 <b>아티드(ARTID)</b>의 의류까지 직접 보고, 입어보고, 경험하실 수 있습니다.</p>
+    <p class="em">커피 한 잔의 여유와 겨울 스타일링을 한 자리에서 즐기는 시간.</p>
+    <p>따뜻한 공간에서 올겨울 가장 기분 좋은 하루를 함께 만들어 주세요.</p>
+    <svg class="sparkle" viewBox="0 0 44 14" aria-hidden="true"><g fill="#DA291C"><path d="M7,1 Q7,7 13,7 Q7,7 7,13 Q7,7 1,7 Q7,7 7,1Z"/><path d="M22,3 Q22,7 26,7 Q22,7 22,11 Q22,7 18,7 Q22,7 22,3Z"/><path d="M37,1 Q37,7 43,7 Q37,7 37,13 Q37,7 31,7 Q37,7 37,1Z"/></g></svg>
+  </section>
+
+  <!-- SPACE -->
+  <section class="section band" aria-labelledby="h-space">
+    <div class="lbl" id="h-space">The Space</div>
+    <div class="gal">
+      <figure class="g1"><img src="img/space-interior.jpg" alt="브리즈 서울 매장 안. 빨간 로고가 있는 흰 타일 기둥과 카운터, 나무 진열장" width="900" height="1124"></figure>
+      <figure class="g2"><img src="img/space-terrace.jpg" alt="위에서 본 테라스. 초록 화단과 흰 원형 테이블" width="900" height="1125"></figure>
+      <figure class="g3"><img src="img/cake.jpg" alt="빨간 리본을 두른 딸기 생크림 케이크 A Very Berry Cake" width="900" height="1124"></figure>
+    </div>
+    <p class="cap">매장 안 · 테라스 · A Very Berry Cake</p>
+  </section>
+
+  <!-- INFORMATION -->
+  <section class="section band" aria-labelledby="h-info">
+    <div class="info">
+      <div class="info-h"><span class="script" aria-hidden="true">Information</span><h2 id="h-info">행사 안내</h2></div>
+      <dl class="rows">
+        <div class="row"><dt>일시</dt><dd>2026년 12월 23일(수) <span class="nw">15:00-18:00</span></dd></div>
+        <div class="row"><dt>장소</dt><dd>브리즈 서울<br><span class="sub">서울특별시 용산구 이태원로55가길 22</span></dd></div>
+        <div class="row"><dt>제공</dt><dd>
+          <div class="per">[1인 기준]</div>
+          <ul class="menu">
+            <li><img src="img/ic_dessert.svg" alt="" width="48" height="48"><div><b>시그니처 디저트 &amp; 음료</b><i>Signature Dessert &amp; Drink</i></div></li>
+            <li><img src="img/ic_collection.svg" alt="" width="48" height="48"><div><b>시티브리즈, 아티드 컬렉션 제공(택1)</b>
+              <span class="logos" role="img" aria-label="CITYBREEZE, ARTID"><img class="lg-city" src="img/citybreeze.png" alt=""><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width=".8" fill="none"/></svg><img class="lg-artid" src="img/artid.png" alt=""></span></div></li>
+            <li><img src="img/ic_gift.svg" alt="" width="48" height="48"><div><b>웰컴 기프트(비노트)</b><i>Welcome Gift by B&rsquo;NOTE</i></div></li>
+          </ul>
+          <p class="pay">나머지 비용은 본인이 부담합니다.</p>
+        </dd></div>
+        <div class="row"><dt>참석 확인</dt><dd>12월 20일까지 참석여부 확인 부탁드립니다.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- DATE -->
+  <section class="section band" aria-labelledby="h-date">
+    <div class="lbl" id="h-date">Date</div>
+    <div class="when-big">2026년 12월 23일 수요일<span>오후 3시 – 6시</span></div>
+    <div class="cal" role="img" aria-label="2026년 12월 달력. 23일 행사, 20일 회신 마감">
+      <div class="cal-h"><span class="m">December</span><span class="y">2026</span></div>
+      <div class="grid" id="calGrid"></div>
+      <div class="cal-legend"><span><i class="dot"></i>행사 23일(수)</span><span><i class="bar"></i>회신 마감 20일(일)</span></div>
+    </div>
+    <div class="dday" id="dday"><span>행사까지</span><b>D-14</b></div>
+  </section>
+
+  <!-- PLACE -->
+  <section class="section place band" aria-labelledby="h-place">
+    <div class="lbl" id="h-place">Location</div>
+    <figure class="pphoto"><img src="img/place-table.jpg" alt="햇살 드는 테라스 테이블. 커피와 디저트, 바닥의 브리즈 서울 금속 판" width="900" height="1125"></figure>
+    <div class="nm">브리즈 서울</div>
+    <div class="addr" id="addr">서울특별시 용산구 이태원로55가길 22</div>
+    <div class="btns">
+      <a class="btn" href="https://map.naver.com/p/search/%EB%B8%8C%EB%A6%AC%EC%A6%88%EC%84%9C%EC%9A%B8" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C55%EA%B0%80%EA%B8%B8%2022" target="_blank" rel="noopener">카카오맵</a>
+      <button class="btn" id="copyAddr" type="button">주소 복사</button>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp frame" aria-labelledby="h-rsvp" id="rsvp">
+    <div class="card">
+      <img class="pleased" src="img/pleased.png" alt="Pleased to meet you!" width="560" height="252">
+      <div class="rsvp-title" id="h-rsvp">R.S.V.P.</div>
+      <p class="rsvp-sub">12월 20일(일)까지 참석 여부와 방문 시간을 알려 주세요.</p>
+
+      <form id="rsvpForm" novalidate>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="who"><span class="guestName">홍예린</span><small>님의 회신</small></div>
+          <div class="q">참석 여부</div>
+          <div class="choices" role="group" aria-label="참석 여부">
+            <button type="button" class="choice" id="cYes" data-attend="Y" aria-pressed="false"><b>참석</b><span>기쁘게 갈게요</span></button>
+            <button type="button" class="choice" id="cNo" data-attend="N" aria-pressed="false"><b>미참석</b><span>이번엔 어려워요</span></button>
+          </div>
+          <div id="timeBlock" hidden style="display:flex;flex-direction:column;gap:10px">
+            <div class="q">방문 시간</div>
+            <div class="slots" role="group" aria-label="방문 시간">
+              <button type="button" class="slot" data-time="15:00" aria-pressed="false">15:00</button>
+              <button type="button" class="slot" data-time="15:30" aria-pressed="false">15:30</button>
+              <button type="button" class="slot" data-time="16:00" aria-pressed="false">16:00</button>
+              <button type="button" class="slot" data-time="16:30" aria-pressed="false">16:30</button>
+              <button type="button" class="slot" data-time="17:00" aria-pressed="false">17:00</button>
+              <button type="button" class="slot" data-time="17:30" aria-pressed="false">17:30</button>
+            </div>
+            <div class="hint">30분 단위로 오실 시간을 골라 주세요. 행사는 18시에 마칩니다.</div>
+          </div>
+          <div id="infoBlock" hidden style="display:flex;flex-direction:column;gap:12px">
+            <div class="q">참석자 정보</div>
+            <label class="field" for="fName">이름<input id="fName" name="name" autocomplete="name" maxlength="30" placeholder="성함을 적어 주세요"></label>
+            <label class="field" for="fPhone">연락처<input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
+          </div>
+          <button type="submit" class="submit" id="submitBtn" disabled>회신 보내기</button>
+          <div class="err" id="err" role="alert"></div>
+          <div class="privacy">회신에는 이름, 연락처, 참석 여부, 방문 시간이 저장되며 행사 안내와 준비에만 씁니다.</div>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <div class="big2" id="doneBig">회신이 전달되었습니다</div>
+        <p id="doneMsg"></p>
+        <button type="button" class="linkbtn" id="editBtn">회신 바꾸기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <footer class="closing band">
+    <div class="script" aria-hidden="true">See you soon</div>
+    <p>여러분을 만날 날을 기다리겠습니다.</p>
+    <div class="sign">브리즈 서울 드림</div>
+    <img src="img/bs_red.png" alt="BREEZE SEOUL COFFEE &amp; BAKERY" width="671" height="320">
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  // ---- 설정: GitHub Pages에서는 config.js가 API_URL을 채운다. 없으면(미리보기) 예시로만 동작
+  var CFG = window.INVITE_CONFIG || {};
+  var API_URL = CFG.API_URL || '';
+  var EV = 'bs';
+  var EVENT_DAY = Date.UTC(2026,11,23);   // 2026-12-23 (KST 날짜)
+  var ADDRESS = '서울특별시 용산구 이태원로55가길 22';
+  var DEMO_NAME = '홍예린';
+  var $ = function(id){ return document.getElementById(id); };
+  var params; try { params = new URLSearchParams(location.search); } catch(e){ params = new URLSearchParams(''); }
+  var code = (params.get('g') || '').trim();
+  var state = { attend:null, time:null, guest:'' };
+
+  if (API_URL) $('demoBar').hidden = true;
+
+  // 12월 달력: 2026-12-01 = 화요일. 25 = 성탄절, 20 = 회신 마감
+  (function(){
+    var g = $('calGrid'), dws = ['일','월','화','수','목','금','토'], h = '';
+    dws.forEach(function(d,i){ h += '<div class="dw'+(i===0?' sun':'')+'">'+d+'</div>'; });
+    var first = new Date(Date.UTC(2026,11,1)).getUTCDay();
+    for (var i=0;i<first;i++) h += '<div></div>';
+    for (var d=1; d<=31; d++){
+      var col = (first + d - 1) % 7;
+      var cls = 'd' + (col===0?' sun':'') + (d===25?' hol':'') + (d===23?' ev':'') + (d===20?' dl':'');
+      h += '<div class="'+cls+'">' + (d===23 ? '<i>'+d+'</i>' : d) + '</div>';
+    }
+    g.innerHTML = h;
+  })();
+
+  (function(){
+    var now = new Date(Date.now() + 9*3600*1000);
+    var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var diff = Math.round((EVENT_DAY - today)/86400000), el = $('dday');
+    if (diff > 0) el.innerHTML = '<span>행사까지</span><b>D-'+diff+'</b>';
+    else if (diff === 0) el.innerHTML = '<b>D-DAY</b><span>오늘 오후 3시에 뵙겠습니다</span>';
+    else el.innerHTML = '<span>함께해 주셔서 감사합니다</span>';
+  })();
+
+  $('copyAddr').addEventListener('click', function(){
+    var b = this, ok = function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '주소 복사'; }, 1600); };
+    var sel = function(){ var r = document.createRange(); r.selectNodeContents($('addr')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '길게 눌러 복사'; };
+    try { navigator.clipboard.writeText(ADDRESS).then(ok, sel); } catch(e){ sel(); }
+  });
+
+  // ---- 이름표
+  function setGuest(n){
+    state.guest = n || '';
+    Array.prototype.forEach.call(document.querySelectorAll('.guestName'), function(el){ el.textContent = n || ''; });
+    var tag = $('tagText'), len = (n || '').length;
+    tag.classList.toggle('long', len > 6 && len <= 9);
+    tag.classList.toggle('xlong', len > 9);
+    if (!n) {
+      tag.innerHTML = '<i>To.</i><b>Our Guest</b>';
+      document.querySelector('.who').innerHTML = '<span>회신</span>';
+    }
+  }
+
+  // ---- 회신 칸
+  function press(group, btn){ group.forEach(function(x){ x.setAttribute('aria-pressed', x===btn ? 'true' : 'false'); }); }
+  function digits(s){ return String(s || '').replace(/[^0-9]/g, ''); }
+  function phoneOk(s){ return /^01[016789][0-9]{7,8}$/.test(digits(s)); }
+  function fmtPhone(s){
+    var d = digits(s).slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0,3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  function timeKo(t){ var h = +t.slice(0,2), m = t.slice(3); return h + '시' + (m === '30' ? ' 30분' : ''); }
+
+  var btns = [ $('cYes'), $('cNo') ];
+  var slots = Array.prototype.slice.call(document.querySelectorAll('.slot'));
+  function layout(){
+    $('timeBlock').hidden = state.attend !== 'Y';
+    // 참석: 방문 시간을 고른 다음 이름 · 연락처 / 미참석: 개인 링크가 없을 때만 이름
+    var showInfo = (state.attend === 'Y' && !!state.time) || (state.attend === 'N' && !code);
+    $('infoBlock').hidden = !showInfo;
+    document.querySelector('label[for="fPhone"]').hidden = state.attend !== 'Y';
+    validate();
+  }
+  function validate(){
+    var ok = false;
+    if (state.attend === 'Y') ok = !!state.time && $('fName').value.trim().length >= 1 && phoneOk($('fPhone').value);
+    else if (state.attend === 'N') ok = !!code || $('fName').value.trim().length >= 1;
+    $('submitBtn').disabled = !ok;
+    return ok;
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){
+    state.attend = b.dataset.attend; press(btns, b);
+    if (state.attend === 'N') { state.time = null; press(slots, null); }
+    $('err').textContent = '';
+    layout();
+  }); });
+  slots.forEach(function(b){ b.addEventListener('click', function(){
+    var first = !state.time;
+    state.time = b.dataset.time; press(slots, b); layout();
+    if (first) setTimeout(function(){ try { $('fName').focus({ preventScroll:true }); $('infoBlock').scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }, 60);
+  }); });
+  $('fName').addEventListener('input', validate);
+  $('fPhone').addEventListener('input', function(){
+    var el = this, f = fmtPhone(el.value);
+    if (el.value !== f) el.value = f;
+    validate();
+  });
+
+  function showDone(attend, time, name){
+    $('rsvpForm').hidden = true; $('done').hidden = false;
+    var who = name || state.guest;
+    if (attend === 'Y') {
+      $('doneBig').textContent = '참석으로 알려 주셨습니다';
+      $('doneMsg').textContent = (who ? who + ' 님, ' : '') + '12월 23일(수) ' + timeKo(time) + '에 브리즈 서울에서 뵙겠습니다.';
+    } else {
+      $('doneBig').textContent = '알려 주셔서 감사합니다';
+      $('doneMsg').textContent = '이번에는 함께하지 못해 아쉽습니다. 다음 자리에서 꼭 뵙겠습니다.';
+    }
+  }
+  $('editBtn').addEventListener('click', function(){ $('done').hidden = true; $('rsvpForm').hidden = false; layout(); });
+
+  // ---- 누구의 초대장인가
+  if (!API_URL) setGuest(DEMO_NAME);
+  else if (code) {
+    setGuest('');
+    $('tagText').innerHTML = '<i>To.</i><b class="guestName">&nbsp;</b><small>님</small>';
+    fetch(API_URL + '?action=guest&ev=' + EV + '&g=' + encodeURIComponent(code))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.ok) {
+          $('tagText').innerHTML = '<i>To.</i><b class="guestName"></b><small>님</small>';
+          document.querySelector('.who').innerHTML = '<span class="guestName"></span><small>님의 회신</small>';
+          setGuest(j.name);
+          if (j.rsvp && j.rsvp.attend) {
+            state.attend = j.rsvp.attend; press(btns, j.rsvp.attend === 'Y' ? $('cYes') : $('cNo'));
+            if (j.rsvp.time) { state.time = j.rsvp.time; press(slots, slots.filter(function(s){ return s.dataset.time === j.rsvp.time; })[0] || null); }
+            layout();
+            showDone(j.rsvp.attend, j.rsvp.time || '', '');
+          }
+        } else { code = ''; setGuest(''); }
+      })
+      .catch(function(){ code = ''; setGuest(''); });
+  } else setGuest('');
+
+  $('rsvpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) return;
+    var payload = { action:'rsvp', ev:EV, g:code, attend:state.attend, time: state.attend === 'Y' ? state.time : '',
+                    name: $('fName').value.trim(), phone: state.attend === 'Y' ? digits($('fPhone').value) : '' };
+    $('err').textContent = '';
+    if (!API_URL) { showDone(payload.attend, payload.time, payload.name); return; }
+    var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
+    fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        btn.textContent = '회신 보내기';
+        if (j && j.ok) showDone(payload.attend, payload.time, payload.name);
+        else { $('err').textContent = (j && j.msg) || '회신을 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; validate(); }
+      })
+      .catch(function(){ btn.textContent = '회신 보내기'; $('err').textContent = '연결이 불안정합니다. 잠시 뒤 다시 눌러 주세요.'; validate(); });
+  });
+})();
+</script>
+
+
+</body></html>
