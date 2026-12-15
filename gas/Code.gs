@@ -31,6 +31,7 @@ var BS = {
   rhead: ['회신시각', '코드', '명단 이름', '이름', '연락처', '참석', '방문시간', '경로'],
   tab: '브리즈서울(12/23)',
   gid: 539742302,
+  gids: [539742302, 1969995294],   // 링크 · 회신을 적는 탭: 브리즈서울(12/23) · 한남 매장 방문용 인스타 후보(12/15 추가)
   out: ['참석 여부', '방문 시간', '회신 이름', '연락처'],
   times: ['15:00', '15:30', '16:00', '16:30', '17:00', '17:30']
 };
@@ -365,12 +366,10 @@ function saveBs_(ss, b) {
   return { ok: true, matched: !!code, synced: synced };
 }
 
-/** 「브리즈서울(12/23)」 탭: 「후보 여부」와 「초대장 링크」가 같이 있는 머리줄(여러 개)과 열 위치 */
-function bsTab_() {
-  var ss = SpreadsheetApp.openById(MKT_ID);
-  var sh = ss.getSheets().filter(function (x) { return x.getSheetId() === BS.gid; })[0] || ss.getSheetByName(BS.tab);
-  if (!sh) throw new Error('「' + BS.tab + '」 탭을 못 찾음');
+/** 한 탭에서 「후보 여부」와 「초대장 링크」가 같이 있는 머리줄(여러 개)과 열 위치. 없으면 null */
+function scanBs_(sh) {
   var nr = Math.min(sh.getLastRow(), 800), nc = Math.min(Math.max(sh.getLastColumn(), 1), 40);
+  if (nr < 1) return null;
   var vals = sh.getRange(1, 1, nr, nc).getDisplayValues();
   var heads = [], col = null;
   for (var r = 0; r < nr; r++) {
@@ -381,9 +380,25 @@ function bsTab_() {
       if (!col) col = { link: link, url: row.indexOf('URL'), cand: cand };
     }
   }
-  if (!col || col.url < 0) throw new Error('「' + BS.tab + '」에서 「URL」 · 「초대장 링크」 머리줄을 못 찾음');
+  if (!col || col.url < 0) return null;
   return { sh: sh, vals: vals, heads: heads, col: col };
 }
+
+/** 링크 · 회신을 적는 탭들(BS.gids) */
+function bsTabs_() {
+  var ss = SpreadsheetApp.openById(MKT_ID), sheets = ss.getSheets(), list = [];
+  BS.gids.forEach(function (gid) {
+    var sh = sheets.filter(function (x) { return x.getSheetId() === gid; })[0];
+    if (!sh && gid === BS.gid) sh = ss.getSheetByName(BS.tab);
+    if (!sh) { Logger.log('탭 없음 gid ' + gid); return; }
+    var t = scanBs_(sh);
+    if (t) list.push(t); else Logger.log('「' + sh.getName() + '」에서 「URL」 · 「후보 여부」 · 「초대장 링크」 머리줄을 못 찾음');
+  });
+  if (!list.length) throw new Error('링크를 적을 탭을 못 찾음');
+  return list;
+}
+
+function isO_(v) { return String(v || '').replace(/\s+/g, '').toUpperCase() === 'O'; }
 
 /** 회신을 적는 네 칸(초대장 링크 오른쪽)의 머리 글자: 비어 있을 때만 쓴다 */
 function bsHeads_(t) {
@@ -395,14 +410,19 @@ function bsHeads_(t) {
   });
 }
 
-function bsRow_(t, url) {
-  var key = normUrl_(url);
-  if (!key) return 0;
+/** 그 탭에서 URL이 같은 줄들(0부터, 머리줄 빼고) */
+function bsRows_(t, url) {
+  var key = normUrl_(url), out = [];
+  if (!key) return out;
   for (var r = 0; r < t.vals.length; r++) {
     if (t.heads.indexOf(r) >= 0) continue;
-    if (normUrl_(t.vals[r][t.col.url]) === key) return r + 1;
+    if (normUrl_(t.vals[r][t.col.url]) === key) out.push(r);
   }
-  return 0;
+  return out;
+}
+
+function hasCode_(link, code) {
+  return new RegExp('[?&]g=' + code + '(&|$)').test(String(link || '').trim());
 }
 
 function importBs_(ss, rows, base) {
@@ -416,31 +436,48 @@ function importBs_(ss, rows, base) {
   sh.getRange(2, 1, vals.length, GUEST_HEAD.length).setValues(vals);
   tabOf_(ss, BS.rsvp, BS.rhead);
   SpreadsheetApp.flush();
-  var links = 0, missing = [];
+  // 링크: 탭마다 URL이 같고 「후보 여부」가 O인 줄의 빈 「초대장 링크」 칸에만 쓴다(이미 있는 링크는 건드리지 않음)
+  var links = 0, written = 0, missing = [], conflict = [], byTab = {};
   if (base) {
-    var t = bsTab_();
-    bsHeads_(t);
+    var tabs = bsTabs_();
+    tabs.forEach(bsHeads_);
     rows.forEach(function (g) {
       if (!g.code) return;
-      var r = bsRow_(t, g.url);
-      if (!r) { missing.push(g.no); return; }
-      t.sh.getRange(r, t.col.link + 1).setValue(base + (base.indexOf('?') >= 0 ? '&' : '?') + 'g=' + g.code);
-      links++;
+      var link = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'g=' + g.code, hit = false;
+      tabs.forEach(function (t) {
+        var nm = t.sh.getName();
+        bsRows_(t, g.url).forEach(function (r) {
+          var cur = String(t.vals[r][t.col.link] || '').trim();
+          if (hasCode_(cur, g.code)) { hit = true; return; }
+          if (cur) { if (isO_(t.vals[r][t.col.cand])) conflict.push(nm + ' ' + (r + 1) + '행'); return; }
+          if (!isO_(t.vals[r][t.col.cand])) return;
+          t.sh.getRange(r + 1, t.col.link + 1).setValue(link);
+          t.vals[r][t.col.link] = link;
+          hit = true; written++;
+          byTab[nm] = (byTab[nm] || 0) + 1;
+        });
+      });
+      if (hit) links++; else missing.push(g.no);
     });
     SpreadsheetApp.flush();
   }
-  return { ok: true, count: vals.length, links: links, missing: missing };
+  return { ok: true, count: vals.length, links: links, written: written, byTab: byTab, missing: missing, conflict: conflict };
 }
 
+/** 회신을 그 사람 링크가 들어간 줄(탭 여러 개일 수 있음)의 링크 오른쪽 네 칸에 적는다 */
 function syncBs_(guests, code, attend, time, name, phone) {
   var g = guests.filter(function (x) { return x.code === code; })[0];
   if (!g) return false;
-  var t = bsTab_(), r = bsRow_(t, g.url);
-  if (!r) return false;
-  var c0 = t.col.link + 2;
-  t.sh.getRange(r, c0, 1, 4).setNumberFormat('@').setValues([[attend === 'Y' ? '참석' : '미참석', time, name, phone]]);
+  var n = 0;
+  bsTabs_().forEach(function (t) {
+    bsRows_(t, g.url).forEach(function (r) {
+      if (!hasCode_(t.vals[r][t.col.link], code)) return;
+      t.sh.getRange(r + 1, t.col.link + 2, 1, 4).setNumberFormat('@').setValues([[attend === 'Y' ? '참석' : '미참석', time, name, phone]]);
+      n++;
+    });
+  });
   SpreadsheetApp.flush();
-  return true;
+  return n > 0;
 }
 
 function purgeTestBs_(ss) {
@@ -453,8 +490,9 @@ function purgeTestBs_(ss) {
   return { ok: true, deleted: del };
 }
 
-/** 편집기에서 한 번 눌러 보는 점검용: 브리즈서울 탭 머리줄 · 열 위치 */
+/** 편집기에서 한 번 눌러 보는 점검용: 링크 탭들의 머리줄 · 열 위치 */
 function checkBs() {
-  var t = bsTab_();
-  Logger.log('머리줄 ' + t.heads.map(function (r) { return r + 1; }).join(',') + '행, 열(0부터) ' + JSON.stringify(t.col));
+  bsTabs_().forEach(function (t) {
+    Logger.log('「' + t.sh.getName() + '」 머리줄 ' + t.heads.map(function (r) { return r + 1; }).join(',') + '행, 열(0부터) ' + JSON.stringify(t.col));
+  });
 }
