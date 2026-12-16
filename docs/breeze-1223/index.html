@@ -78,13 +78,47 @@ img{max-width:100%}
 .letter b{font-weight:700;color:var(--red)}
 .letter .em{font-family:var(--f-ko);font-size:17px;font-weight:500;color:var(--red);line-height:1.7}
 .sparkle{display:block;width:44px;height:14px;margin:4px auto 0}
-.ask{background:var(--paper);box-shadow:inset 0 0 0 1px var(--red);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.ask .lbl{font-family:var(--f-ko);font-size:12px;font-weight:700;letter-spacing:.08em}
-.ask-l{margin:0;display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:baseline;font-size:15.5px;font-weight:500;line-height:1.6}
-.ask-l::before{content:"";width:6px;height:6px;background:var(--red);transform:translateY(-3px) rotate(45deg)}
-.ask-l:not([hidden]) + .ask-l:not([hidden]){padding-top:10px;border-top:1px dashed var(--line)}
 .demo button{appearance:none;font:inherit;font-size:12px;color:var(--cream);background:none;border:1px solid rgba(255,244,230,.5);padding:2px 8px;margin-left:6px;cursor:pointer}
 .demo button[aria-pressed="true"]{background:var(--cream);color:var(--deep)}
+
+/* CONTENT MISSION — 받는 분 채널(블로그 / 인스타그램)의 미션 카드 + 공통 유의사항 */
+.mission{gap:18px}
+.mission .sub{margin:-12px 0 0;font-size:14px;color:var(--soft);line-height:1.6}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--red)}
+.mtabs button{appearance:none;border:0;background:var(--paper);color:var(--red);font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+.mtabs button + button{border-left:1px solid var(--red)}
+.mtabs button[aria-selected="true"]{background:var(--red);color:var(--cream)}
+.mcard{background:var(--paper);box-shadow:inset 0 0 0 1px var(--red);padding:20px 18px 8px;display:flex;flex-direction:column;gap:12px}
+.mcard h3{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:12.5px;font-weight:700;line-height:1.5;color:var(--cream);background:var(--red);padding:3px 9px;white-space:nowrap}
+.chips .or{font-size:12.5px;color:var(--soft)}
+.mlist{margin:0;padding:0;list-style:none;counter-reset:m}
+.mlist li{counter-increment:m;display:grid;grid-template-columns:24px 1fr;gap:8px;padding-block:12px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.7}
+.mlist li::before{content:counter(m,decimal-leading-zero);font-family:var(--f-display);font-size:13.5px;line-height:1.85;color:var(--red)}
+.mlist li > div{min-width:0}
+.must{display:inline-block;font-size:11px;font-weight:700;line-height:1.6;color:var(--red);box-shadow:inset 0 0 0 1px var(--red);padding:0 5px;margin-right:6px;vertical-align:1px}
+.eg{display:block;font-size:13px;color:var(--soft)}
+.kw{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px}
+.kw > span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kw i{font-style:normal;font-size:12px;font-weight:700;color:var(--soft)}
+.kw span span{background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);padding:1px 8px}
+.mlist b{font-weight:700;color:var(--red)}
+.val{display:block;margin-top:4px;font-weight:700;color:var(--red);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-weight:700;color:var(--red)}
+.mact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mbtn{appearance:none;font:inherit;font-size:12.5px;font-weight:500;color:var(--red);background:var(--cream);border:1px solid var(--red);border-radius:0;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.mbtn:active{background:var(--red);color:var(--cream)}
+.mbtn:focus-visible,.mtabs button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.mnote{box-shadow:inset 0 0 0 1px var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
+.mnote .h{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--red)}
+.mnote ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.mnote li{display:grid;grid-template-columns:12px 1fr;gap:6px;font-size:14px;line-height:1.65}
+.mnote li::before{content:"";width:5px;height:5px;margin-top:10px;background:var(--red);transform:rotate(45deg)}
+.due{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line)}
+.due .k{font-size:13px;font-weight:700;color:var(--red)}
+.due b{font-size:17px;font-weight:700;color:var(--red)}
+.due span:last-child{grid-column:2;font-size:12.5px;color:var(--soft)}
 
 /* SPACE (red duotone) */
 .gal{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:5/4;max-width:100%}
@@ -231,12 +265,63 @@ img{max-width:100%}
     <p>그리고 같은 공간에서 패션 브랜드 <b>시티브리즈(CITYBREEZE)</b>와 <b>아티드(ARTID)</b>의 의류까지 직접 보고, 입어보고, 경험하실 수 있습니다.</p>
     <p class="em">커피 한 잔의 여유와 겨울 스타일링을 한 자리에서 즐기는 시간.</p>
     <p>따뜻한 공간에서 올겨울 가장 기분 좋은 하루를 함께 만들어 주세요.</p>
-    <div class="ask" id="askBox">
-      <div class="lbl">콘텐츠 요청</div>
-      <p class="ask-l" data-ch="blog"><span>블로그 업로드 요청(촬영이미지 10장 이상)</span></p>
-      <p class="ask-l" data-ch="insta"><span>인스타그램 피드 + 스토리 요청</span></p>
-    </div>
     <svg class="sparkle" viewBox="0 0 44 14" aria-hidden="true"><g fill="#DA291C"><path d="M7,1 Q7,7 13,7 Q7,7 7,13 Q7,7 1,7 Q7,7 7,1Z"/><path d="M22,3 Q22,7 26,7 Q22,7 22,11 Q22,7 18,7 Q22,7 22,3Z"/><path d="M37,1 Q37,7 43,7 Q37,7 37,13 Q37,7 31,7 Q37,7 37,1Z"/></g></svg>
+  </section>
+
+  <!-- CONTENT MISSION -->
+  <section class="section mission band" aria-labelledby="h-mission" id="mission">
+    <div class="lbl">Content Mission</div>
+    <h2 id="h-mission">콘텐츠 미션</h2>
+    <p class="sub" id="missionSub">방문 후 아래 미션에 맞춰 업로드를 부탁드립니다.</p>
+    <div class="mtabs" id="mTabs" role="tablist" aria-label="채널" hidden>
+      <button type="button" role="tab" id="tabBlog" data-tab="blog" aria-selected="true" aria-controls="mBlog">블로그</button>
+      <button type="button" role="tab" id="tabInsta" data-tab="insta" aria-selected="false" aria-controls="mInsta">인스타그램</button>
+    </div>
+
+    <article class="mcard" data-ch="blog" id="mBlog" role="tabpanel" aria-labelledby="h-mblog">
+      <h3 id="h-mblog">블로그 미션</h3>
+      <div class="chips"><span class="chip">키워드</span><span class="chip">1,000자 이상</span><span class="chip">사진 15장 이상</span><span class="chip">동영상 15초+</span><span class="chip">지도 삽입</span></div>
+      <ol class="mlist">
+        <li><div>제목에 [브리즈 서울 한남 + 선택 키워드]를 넣어주세요.<span class="eg">예: 한남동 카페 연말케이크, 한남 케이크 맛집, 한남동 연말모임</span></div></li>
+        <li><div>본문에 필수/선택 키워드를 5회 이상 넣어주세요.
+          <span class="kw"><span><i>필수</i><span>한남동 카페</span><span>한남 케이크</span></span><span><i>선택</i><span>연말케이크</span><span>연말모임</span></span></span></div></li>
+        <li><div>시그니처 커피를 직접 드셔보시고 맛, 향, 비주얼을 소개해주세요.</div></li>
+        <li><div>케이크는 단면 컷과 커피 페어링 컷을 포함해 맛을 구체적으로 적어주세요.</div></li>
+        <li><div>공간 분위기와 포토존을 소개해주세요. 연말·모임 분위기(인원, 좌석, 대화하기 좋은지)도 한 줄 넣어주세요.</div></li>
+        <li><div>본문에 매장 위치, 지도, 영업시간, 연락처를 넣어주세요.
+          <span class="val">지도: 네이버 플레이스 「브리즈서울 한남」</span>
+          <span class="mact"><a class="mbtn" href="https://map.naver.com/p/entry/place/1109546524" target="_blank" rel="noopener">네이버 플레이스 열기</a><button type="button" class="mbtn" data-copy="https://map.naver.com/p/entry/place/1109546524">지도 URL 복사</button></span></div></li>
+        <li><div><span class="must">필수</span>공식 인스타그램 URL을 넣어주세요.
+          <span class="val">instagram.com/breeze_seoul</span>
+          <span class="mact"><button type="button" class="mbtn" data-copy="https://www.instagram.com/breeze_seoul/">URL 복사</button></span></div></li>
+      </ol>
+    </article>
+
+    <article class="mcard" data-ch="insta" id="mInsta" role="tabpanel" aria-labelledby="h-minsta">
+      <h3 id="h-minsta">인스타그램 미션</h3>
+      <div class="chips"><span class="chip">릴스 15초 이상</span><span class="or">또는</span><span class="chip">피드 사진 5장 이상</span></div>
+      <ol class="mlist">
+        <li><div>첫 3초 안에 케이크 단면이나 커피 푸어링 장면으로 시작해주세요.</div></li>
+        <li><div>시그니처 커피와 케이크를 함께 담은 컷을 꼭 넣어주세요.</div></li>
+        <li><div>캡션에 메뉴명, 맛 한 줄 후기, 위치(한남동)를 적어주세요.</div></li>
+        <li><div><span class="must">필수</span>공식 계정 태그 <b>@breeze_seoul</b>, 위치 태그 <b>브리즈 서울 한남</b>을 넣어주세요.
+          <span class="mact"><button type="button" class="mbtn" data-copy="@breeze_seoul">계정 복사</button></span></div></li>
+        <li><div><span class="must">필수</span>해시태그
+          <span class="tags"><span>#브리즈서울</span><span>#한남동카페</span><span>#한남케이크</span><span>#연말케이크</span><span>#연말모임</span></span>
+          <span class="mact"><button type="button" class="mbtn" data-copy="#브리즈서울 #한남동카페 #한남케이크 #연말케이크 #연말모임">해시태그 복사</button></span></div></li>
+        <li><div><span class="must">필수</span>유료광고 표시를 켜거나 #협찬을 넣어주세요.</div></li>
+      </ol>
+    </article>
+
+    <div class="mnote">
+      <div class="h">공통 유의사항</div>
+      <ul>
+        <li><span>미션이 빠지면 수정을 요청드릴 수 있어요.</span></li>
+        <li><span>다른 손님 얼굴이 나오지 않게 촬영해주세요.</span></li>
+        <li><span>광고 목적의 콘텐츠이니 부정적인 내용은 삼가주세요.</span></li>
+      </ul>
+      <div class="due"><span class="k">업로드 기한</span><b>12월 30일(수)까지</b><span>방문일(12/23)로부터 7일 이내</span></div>
+    </div>
   </section>
 
   <!-- SPACE -->
@@ -291,7 +376,7 @@ img{max-width:100%}
     <div class="nm">브리즈 서울</div>
     <div class="addr" id="addr">서울특별시 용산구 이태원로55가길 22</div>
     <div class="btns">
-      <a class="btn" href="https://map.naver.com/p/search/%EB%B8%8C%EB%A6%AC%EC%A6%88%EC%84%9C%EC%9A%B8" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn" href="https://map.naver.com/p/entry/place/1109546524" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C55%EA%B0%80%EA%B8%B8%2022" target="_blank" rel="noopener">카카오맵</a>
       <button class="btn" id="copyAddr" type="button">주소 복사</button>
     </div>
@@ -307,7 +392,7 @@ img{max-width:100%}
       <form id="rsvpForm" novalidate>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="who"><span class="guestName">홍예린</span><small>님의 회신</small></div>
-          <div class="renote" id="reNote" hidden>콘텐츠 요청 확인이 추가되어 한 번 더 회신을 부탁드립니다. 이름 · 연락처를 적고 아래 확인 칸에 체크해 주세요.</div>
+          <div class="renote" id="reNote" hidden>콘텐츠 미션 확인이 추가되어 한 번 더 회신을 부탁드립니다. 이름 · 연락처를 적고 아래 확인 칸에 체크해 주세요.</div>
           <div class="q">참석 여부</div>
           <div class="choices" role="group" aria-label="참석 여부">
             <button type="button" class="choice" id="cYes" data-attend="Y" aria-pressed="false"><b>참석</b><span>기쁘게 갈게요</span></button>
@@ -331,12 +416,13 @@ img{max-width:100%}
             <label class="field" for="fPhone">연락처<input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
           </div>
           <div id="agreeBlock" hidden style="display:flex;flex-direction:column;gap:10px">
-            <div class="q">콘텐츠 요청 확인</div>
-            <label class="agree" for="fAgree"><input type="checkbox" id="fAgree" name="agree"><span id="agreeText"><b>블로그 업로드 요청(촬영이미지 10장 이상)</b>을 확인했으며, 방문 후 업로드하겠습니다.</span></label>
+            <div class="q">콘텐츠 미션 확인</div>
+            <label class="agree" for="fAgree"><input type="checkbox" id="fAgree" name="agree"><span id="agreeText">위 <b>블로그 미션</b>과 공통 유의사항을 확인했으며, 방문 후 <b>12월 30일까지</b> 업로드하겠습니다.</span></label>
+            <a class="linkbtn" href="#mission">미션 다시 보기</a>
           </div>
           <button type="submit" class="submit" id="submitBtn" disabled>회신 보내기</button>
           <div class="err" id="err" role="alert"></div>
-          <div class="privacy">회신에는 이름, 연락처, 참석 여부, 방문 시간, 콘텐츠 요청 확인 여부가 저장되며 행사 안내와 준비에만 씁니다.</div>
+          <div class="privacy">회신에는 이름, 연락처, 참석 여부, 방문 시간, 콘텐츠 미션 확인 여부가 저장되며 행사 안내와 준비에만 씁니다.</div>
         </div>
       </form>
 
@@ -374,15 +460,50 @@ img{max-width:100%}
 
   if (API_URL) $('demoBar').hidden = true;
 
-  // ---- 채널별 콘텐츠 요청: blog = 블로그 업로드(촬영이미지 10장 이상) / insta = 피드 + 스토리 / '' = 둘 다 보여 줌
-  var REQ = { blog:'블로그 업로드 요청(촬영이미지 10장 이상)', insta:'인스타그램 피드 + 스토리 요청' };
+  // ---- 채널별 콘텐츠 미션: blog = 블로그 미션 / insta = 인스타그램 미션 / '' = 탭으로 둘 다
+  var MISSION = { blog:'블로그 미션', insta:'인스타그램 미션' };
+  var DUE = '12월 30일까지';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#mTabs [data-tab]'));
+  function showCard(ch){
+    Array.prototype.forEach.call(document.querySelectorAll('.mcard'), function(el){ el.hidden = el.dataset.ch !== ch; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab === ch ? 'true' : 'false'); t.tabIndex = t.dataset.tab === ch ? 0 : -1; });
+  }
   function setCh(ch){
     state.ch = (ch === 'blog' || ch === 'insta') ? ch : '';
-    Array.prototype.forEach.call(document.querySelectorAll('.ask-l'), function(el){ el.hidden = !!state.ch && el.dataset.ch !== state.ch; });
+    $('mTabs').hidden = !!state.ch;
+    showCard(state.ch || 'blog');
+    $('missionSub').textContent = state.ch
+      ? '방문 후 아래 ' + MISSION[state.ch] + '에 맞춰 업로드를 부탁드립니다.'
+      : '방문 후 아래 미션에 맞춰 업로드를 부탁드립니다. 블로그 · 인스타그램 중 활동하시는 채널의 미션을 확인해 주세요.';
     $('agreeText').innerHTML = state.ch
-      ? '<b>' + REQ[state.ch] + '</b>을 확인했으며, 방문 후 업로드하겠습니다.'
-      : '<b>콘텐츠 요청</b>(블로그: 업로드 · 촬영이미지 10장 이상 / 인스타그램: 피드 + 스토리)을 확인했으며, 방문 후 업로드하겠습니다.';
+      ? '위 <b>' + MISSION[state.ch] + '</b>과 공통 유의사항을 확인했으며, 방문 후 <b>' + DUE + '</b> 업로드하겠습니다.'
+      : '위 <b>콘텐츠 미션</b>(블로그 또는 인스타그램)과 공통 유의사항을 확인했으며, 방문 후 <b>' + DUE + '</b> 업로드하겠습니다.';
   }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ showCard(t.dataset.tab); });
+    t.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var o = tabs[(tabs.indexOf(t) + 1) % tabs.length]; showCard(o.dataset.tab); o.focus(); e.preventDefault();
+    });
+  });
+
+  // ---- 복사 버튼(지도 URL · 공식 계정 · 해시태그)
+  function copyText(txt, ok, fail){
+    try { navigator.clipboard.writeText(txt).then(ok, function(){ legacy() ? ok() : fail(); }); }
+    catch(e){ legacy() ? ok() : fail(); }
+    function legacy(){
+      try { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); document.body.removeChild(ta); return r; } catch(e){ return false; }
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){
+      copyText(b.dataset.copy,
+        function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = label; }, 1600); },
+        function(){ b.textContent = '길게 눌러 복사'; setTimeout(function(){ b.textContent = label; }, 2400); });
+    });
+  });
 
   // 12월 달력: 2026-12-01 = 화요일. 25 = 성탄절, 20 = 회신 마감
   (function(){
@@ -484,9 +605,7 @@ img{max-width:100%}
     if (attend === 'Y') {
       $('doneBig').textContent = '참석으로 알려 주셨습니다';
       $('doneMsg').textContent = (who ? who + ' 님, ' : '') + '12월 23일(수) ' + timeKo(time) + '에 브리즈 서울에서 뵙겠습니다.'
-        + (state.ch === 'blog' ? ' 방문 후 블로그 업로드(촬영이미지 10장 이상)도 잘 부탁드립니다.'
-          : state.ch === 'insta' ? ' 방문 후 인스타그램 피드 + 스토리도 잘 부탁드립니다.'
-          : ' 방문 후 콘텐츠 업로드도 잘 부탁드립니다.');
+        + ' 방문 후 ' + DUE + ' ' + (state.ch ? MISSION[state.ch] : '콘텐츠') + ' 업로드도 잘 부탁드립니다.';
     } else {
       $('doneBig').textContent = '알려 주셔서 감사합니다';
       $('doneMsg').textContent = '이번에는 함께하지 못해 아쉽습니다. 다음 자리에서 꼭 뵙겠습니다.';
