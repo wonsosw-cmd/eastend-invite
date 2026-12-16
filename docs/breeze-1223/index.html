@@ -78,6 +78,13 @@ img{max-width:100%}
 .letter b{font-weight:700;color:var(--red)}
 .letter .em{font-family:var(--f-ko);font-size:17px;font-weight:500;color:var(--red);line-height:1.7}
 .sparkle{display:block;width:44px;height:14px;margin:4px auto 0}
+.ask{background:var(--paper);box-shadow:inset 0 0 0 1px var(--red);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ask .lbl{font-family:var(--f-ko);font-size:12px;font-weight:700;letter-spacing:.08em}
+.ask-l{margin:0;display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:baseline;font-size:15.5px;font-weight:500;line-height:1.6}
+.ask-l::before{content:"";width:6px;height:6px;background:var(--red);transform:translateY(-3px) rotate(45deg)}
+.ask-l + .ask-l{padding-top:10px;border-top:1px dashed var(--line)}
+.demo button{appearance:none;font:inherit;font-size:12px;color:var(--cream);background:none;border:1px solid rgba(255,244,230,.5);padding:2px 8px;margin-left:6px;cursor:pointer}
+.demo button[aria-pressed="true"]{background:var(--cream);color:var(--deep)}
 
 /* SPACE (red duotone) */
 .gal{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:5/4;max-width:100%}
@@ -166,6 +173,14 @@ img{max-width:100%}
 .field input{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--red);border-radius:0;padding:12px 12px;min-height:48px}
 .field input::placeholder{color:#B88E87}
 .field input:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+.agree{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:14px;background:var(--paper);border:1px solid var(--red);cursor:pointer;font-size:14px;line-height:1.6;color:var(--ink)}
+.agree input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:24px;height:24px;border:1.5px solid var(--red);border-radius:0;background:var(--paper);display:grid;place-content:center;cursor:pointer}
+.agree input::after{content:"";width:12px;height:7px;border:solid var(--cream);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.agree input:checked{background:var(--red)}
+.agree input:checked::after{opacity:1}
+.agree input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.agree b{font-weight:700;color:var(--red)}
+.renote{font-size:13px;line-height:1.6;color:var(--deep);background:var(--paper);border-left:3px solid var(--red);padding:10px 12px}
 .err{font-size:13px;color:var(--deep);font-weight:500;min-height:0}
 .err:empty{display:none}
 .submit{appearance:none;cursor:pointer;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;border:0;padding:17px;background:var(--red);color:var(--cream)}
@@ -185,7 +200,7 @@ img{max-width:100%}
 </style>
 
 <div class="sheet">
-  <div class="demo band" id="demoBar">내부 공유용 예시(B안 · 일러스트) · 이름은 예시이고, 회신을 눌러도 저장되지 않습니다</div>
+  <div class="demo band" id="demoBar">내부 공유용 예시(B안 · 일러스트) · 이름은 예시이고, 회신을 눌러도 저장되지 않습니다<br>받는 사람 보기<button type="button" data-demo="blog" aria-pressed="true">블로그</button><button type="button" data-demo="insta" aria-pressed="false">인스타그램</button><button type="button" data-demo="" aria-pressed="false">링크 없이</button></div>
 
   <!-- COVER -->
   <header class="cover frame">
@@ -216,6 +231,11 @@ img{max-width:100%}
     <p>그리고 같은 공간에서 패션 브랜드 <b>시티브리즈(CITYBREEZE)</b>와 <b>아티드(ARTID)</b>의 의류까지 직접 보고, 입어보고, 경험하실 수 있습니다.</p>
     <p class="em">커피 한 잔의 여유와 겨울 스타일링을 한 자리에서 즐기는 시간.</p>
     <p>따뜻한 공간에서 올겨울 가장 기분 좋은 하루를 함께 만들어 주세요.</p>
+    <div class="ask" id="askBox">
+      <div class="lbl">콘텐츠 요청</div>
+      <p class="ask-l" data-ch="blog"><span>블로그 업로드 요청(촬영이미지 10장 이상)</span></p>
+      <p class="ask-l" data-ch="insta"><span>인스타그램 피드 + 스토리 요청</span></p>
+    </div>
     <svg class="sparkle" viewBox="0 0 44 14" aria-hidden="true"><g fill="#DA291C"><path d="M7,1 Q7,7 13,7 Q7,7 7,13 Q7,7 1,7 Q7,7 7,1Z"/><path d="M22,3 Q22,7 26,7 Q22,7 22,11 Q22,7 18,7 Q22,7 22,3Z"/><path d="M37,1 Q37,7 43,7 Q37,7 37,13 Q37,7 31,7 Q37,7 37,1Z"/></g></svg>
   </section>
 
@@ -287,6 +307,7 @@ img{max-width:100%}
       <form id="rsvpForm" novalidate>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="who"><span class="guestName">홍예린</span><small>님의 회신</small></div>
+          <div class="renote" id="reNote" hidden>콘텐츠 요청 확인이 추가되어 한 번 더 회신을 부탁드립니다. 이름 · 연락처를 적고 아래 확인 칸에 체크해 주세요.</div>
           <div class="q">참석 여부</div>
           <div class="choices" role="group" aria-label="참석 여부">
             <button type="button" class="choice" id="cYes" data-attend="Y" aria-pressed="false"><b>참석</b><span>기쁘게 갈게요</span></button>
@@ -309,9 +330,13 @@ img{max-width:100%}
             <label class="field" for="fName">이름<input id="fName" name="name" autocomplete="name" maxlength="30" placeholder="성함을 적어 주세요"></label>
             <label class="field" for="fPhone">연락처<input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
           </div>
+          <div id="agreeBlock" hidden style="display:flex;flex-direction:column;gap:10px">
+            <div class="q">콘텐츠 요청 확인</div>
+            <label class="agree" for="fAgree"><input type="checkbox" id="fAgree" name="agree"><span id="agreeText"><b>블로그 업로드 요청(촬영이미지 10장 이상)</b>을 확인했으며, 방문 후 업로드하겠습니다.</span></label>
+          </div>
           <button type="submit" class="submit" id="submitBtn" disabled>회신 보내기</button>
           <div class="err" id="err" role="alert"></div>
-          <div class="privacy">회신에는 이름, 연락처, 참석 여부, 방문 시간이 저장되며 행사 안내와 준비에만 씁니다.</div>
+          <div class="privacy">회신에는 이름, 연락처, 참석 여부, 방문 시간, 콘텐츠 요청 확인 여부가 저장되며 행사 안내와 준비에만 씁니다.</div>
         </div>
       </form>
 
@@ -345,9 +370,19 @@ img{max-width:100%}
   var $ = function(id){ return document.getElementById(id); };
   var params; try { params = new URLSearchParams(location.search); } catch(e){ params = new URLSearchParams(''); }
   var code = (params.get('g') || '').trim();
-  var state = { attend:null, time:null, guest:'' };
+  var state = { attend:null, time:null, guest:'', ch:'' };
 
   if (API_URL) $('demoBar').hidden = true;
+
+  // ---- 채널별 콘텐츠 요청: blog = 블로그 업로드(촬영이미지 10장 이상) / insta = 피드 + 스토리 / '' = 둘 다 보여 줌
+  var REQ = { blog:'블로그 업로드 요청(촬영이미지 10장 이상)', insta:'인스타그램 피드 + 스토리 요청' };
+  function setCh(ch){
+    state.ch = (ch === 'blog' || ch === 'insta') ? ch : '';
+    Array.prototype.forEach.call(document.querySelectorAll('.ask-l'), function(el){ el.hidden = !!state.ch && el.dataset.ch !== state.ch; });
+    $('agreeText').innerHTML = state.ch
+      ? '<b>' + REQ[state.ch] + '</b>을 확인했으며, 방문 후 업로드하겠습니다.'
+      : '<b>콘텐츠 요청</b>(블로그: 업로드 · 촬영이미지 10장 이상 / 인스타그램: 피드 + 스토리)을 확인했으며, 방문 후 업로드하겠습니다.';
+  }
 
   // 12월 달력: 2026-12-01 = 화요일. 25 = 성탄절, 20 = 회신 마감
   (function(){
@@ -412,11 +447,13 @@ img{max-width:100%}
     var showInfo = (state.attend === 'Y' && !!state.time) || (state.attend === 'N' && !code);
     $('infoBlock').hidden = !showInfo;
     document.querySelector('label[for="fPhone"]').hidden = state.attend !== 'Y';
+    // 참석일 때만 콘텐츠 요청 확인 칸(체크해야 회신 보내기가 켜짐)
+    $('agreeBlock').hidden = !(state.attend === 'Y' && !!state.time);
     validate();
   }
   function validate(){
     var ok = false;
-    if (state.attend === 'Y') ok = !!state.time && $('fName').value.trim().length >= 1 && phoneOk($('fPhone').value);
+    if (state.attend === 'Y') ok = !!state.time && $('fName').value.trim().length >= 1 && phoneOk($('fPhone').value) && $('fAgree').checked;
     else if (state.attend === 'N') ok = !!code || $('fName').value.trim().length >= 1;
     $('submitBtn').disabled = !ok;
     return ok;
@@ -433,6 +470,7 @@ img{max-width:100%}
     if (first) setTimeout(function(){ try { $('fName').focus({ preventScroll:true }); $('infoBlock').scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }, 60);
   }); });
   $('fName').addEventListener('input', validate);
+  $('fAgree').addEventListener('change', validate);
   $('fPhone').addEventListener('input', function(){
     var el = this, f = fmtPhone(el.value);
     if (el.value !== f) el.value = f;
@@ -442,9 +480,13 @@ img{max-width:100%}
   function showDone(attend, time, name){
     $('rsvpForm').hidden = true; $('done').hidden = false;
     var who = name || state.guest;
+    $('reNote').hidden = true;
     if (attend === 'Y') {
       $('doneBig').textContent = '참석으로 알려 주셨습니다';
-      $('doneMsg').textContent = (who ? who + ' 님, ' : '') + '12월 23일(수) ' + timeKo(time) + '에 브리즈 서울에서 뵙겠습니다.';
+      $('doneMsg').textContent = (who ? who + ' 님, ' : '') + '12월 23일(수) ' + timeKo(time) + '에 브리즈 서울에서 뵙겠습니다.'
+        + (state.ch === 'blog' ? ' 방문 후 블로그 업로드(촬영이미지 10장 이상)도 잘 부탁드립니다.'
+          : state.ch === 'insta' ? ' 방문 후 인스타그램 피드 + 스토리도 잘 부탁드립니다.'
+          : ' 방문 후 콘텐츠 업로드도 잘 부탁드립니다.');
     } else {
       $('doneBig').textContent = '알려 주셔서 감사합니다';
       $('doneMsg').textContent = '이번에는 함께하지 못해 아쉽습니다. 다음 자리에서 꼭 뵙겠습니다.';
@@ -453,7 +495,21 @@ img{max-width:100%}
   $('editBtn').addEventListener('click', function(){ $('done').hidden = true; $('rsvpForm').hidden = false; layout(); });
 
   // ---- 누구의 초대장인가
-  if (!API_URL) setGuest(DEMO_NAME);
+  if (!API_URL) {
+    // 미리보기: 받는 사람 보기(블로그 · 인스타그램 · 링크 없이)
+    var demoBtns = Array.prototype.slice.call(document.querySelectorAll('[data-demo]'));
+    var demoSet = function(ch){
+      demoBtns.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.demo === ch ? 'true' : 'false'); });
+      if (ch) {
+        $('tagText').innerHTML = '<i>To.</i><b class="guestName"></b><small>님</small>';
+        document.querySelector('.who').innerHTML = '<span class="guestName"></span><small>님의 회신</small>';
+        setGuest(DEMO_NAME);
+      } else setGuest('');
+      setCh(ch); layout();
+    };
+    demoBtns.forEach(function(b){ b.addEventListener('click', function(){ demoSet(b.dataset.demo); }); });
+    demoSet('blog');
+  }
   else if (code) {
     setGuest('');
     $('tagText').innerHTML = '<i>To.</i><b class="guestName">&nbsp;</b><small>님</small>';
@@ -464,22 +520,26 @@ img{max-width:100%}
           $('tagText').innerHTML = '<i>To.</i><b class="guestName"></b><small>님</small>';
           document.querySelector('.who').innerHTML = '<span class="guestName"></span><small>님의 회신</small>';
           setGuest(j.name);
+          setCh(j.ch);
           if (j.rsvp && j.rsvp.attend) {
             state.attend = j.rsvp.attend; press(btns, j.rsvp.attend === 'Y' ? $('cYes') : $('cNo'));
             if (j.rsvp.time) { state.time = j.rsvp.time; press(slots, slots.filter(function(s){ return s.dataset.time === j.rsvp.time; })[0] || null); }
             layout();
-            showDone(j.rsvp.attend, j.rsvp.time || '', '');
+            // 확인 칸이 생기기 전에 참석으로 회신한 분: 회신 칸을 열어 두고 한 번 더 받는다
+            if (j.rsvp.attend === 'Y' && !j.rsvp.agree) $('reNote').hidden = false;
+            else showDone(j.rsvp.attend, j.rsvp.time || '', '');
           }
-        } else { code = ''; setGuest(''); }
+        } else { code = ''; setGuest(''); setCh(''); }
       })
-      .catch(function(){ code = ''; setGuest(''); });
-  } else setGuest('');
+      .catch(function(){ code = ''; setGuest(''); setCh(''); });
+  } else { setGuest(''); setCh(''); }
 
   $('rsvpForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!validate()) return;
     var payload = { action:'rsvp', ev:EV, g:code, attend:state.attend, time: state.attend === 'Y' ? state.time : '',
-                    name: $('fName').value.trim(), phone: state.attend === 'Y' ? digits($('fPhone').value) : '' };
+                    name: $('fName').value.trim(), phone: state.attend === 'Y' ? digits($('fPhone').value) : '',
+                    agree: state.attend === 'Y' && $('fAgree').checked };
     $('err').textContent = '';
     if (!API_URL) { showDone(payload.attend, payload.time, payload.name); return; }
     var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';

@@ -28,7 +28,7 @@ var MKT_TAB = '인플루언서 초청';
 var BS = {
   guest: '명단_BS1223',
   rsvp: '회신_BS1223',
-  rhead: ['회신시각', '코드', '명단 이름', '이름', '연락처', '참석', '방문시간', '경로'],
+  rhead: ['회신시각', '코드', '명단 이름', '이름', '연락처', '참석', '방문시간', '경로', '콘텐츠 요청 확인'],
   tab: '브리즈서울(12/23)',
   gid: 539742302,
   gids: [539742302, 1969995294],   // 링크 · 회신을 적는 탭: 브리즈서울(12/23) · 한남 매장 방문용 인스타 후보(12/15 추가)
@@ -134,8 +134,17 @@ function rsvpsBs_(ss) {
     var t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
     return { ts: t, code: String(r[1]).trim(), listed: String(r[2]), name: String(r[3]),
              hasPhone: String(r[4]).trim() !== '', attend: String(r[5]),
-             time: r[6] instanceof Date ? Utilities.formatDate(r[6], 'Asia/Seoul', 'HH:mm') : String(r[6]), via: String(r[7]) };
+             time: r[6] instanceof Date ? Utilities.formatDate(r[6], 'Asia/Seoul', 'HH:mm') : String(r[6]), via: String(r[7]),
+             agree: String(r[8]).trim() === 'Y' };
   });
+}
+
+/** 명단 URL로 채널: blog(네이버 블로그) · insta(인스타그램) · ''(모름) */
+function chOf_(url) {
+  var u = String(url || '').toLowerCase();
+  if (/blog\.naver\.com/.test(u)) return 'blog';
+  if (/instagram\.com/.test(u)) return 'insta';
+  return '';
 }
 
 function latestFor_(list, code) {
@@ -156,7 +165,7 @@ function doGet(e) {
       if (!g) return out_({ ok: false, msg: 'not found' });
       if (bs) {
         var lb = latestFor_(rsvpsBs_(ss), code);
-        return out_({ ok: true, name: g.name, no: g.no, rsvp: lb ? { attend: lb.attend, time: lb.time } : null });
+        return out_({ ok: true, name: g.name, no: g.no, ch: chOf_(g.url), rsvp: lb ? { attend: lb.attend, time: lb.time, agree: lb.agree } : null });
       }
       var last = latestFor_(rsvps_(ss), code);
       var has = last && last.attend !== 'CLEAR';
@@ -344,6 +353,8 @@ function saveBs_(ss, b) {
     phone = String(b.phone || '').replace(/[^0-9]/g, '');
     if (!/^01[016789][0-9]{7,8}$/.test(phone)) return { ok: false, msg: '연락처를 확인해 주세요.' };
     phone = phone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    // 12/16: 참석은 채널별 콘텐츠 요청(블로그 업로드 · 인스타 피드 + 스토리) 확인 체크가 있어야 받는다
+    if (!(b.agree === true || b.agree === 'Y')) return { ok: false, msg: '콘텐츠 요청 확인 칸에 체크해 주세요. 칸이 안 보이면 새로고침해 주세요.' };
   }
   var guests = guests_(ss, BS.guest), code = String(b.g || '').trim(), listed = '', via = '';
   if (code) {
@@ -358,7 +369,10 @@ function saveBs_(ss, b) {
   lock.waitLock(20000);
   try {
     // 방문 시간은 글자로(시트가 16:30을 시각으로 바꾸지 않게). 연락처는 하이픈이 있어 그대로 글자
-    tabOf_(ss, BS.rsvp, BS.rhead).appendRow([new Date(), code, listed, name, phone, attend, time ? "'" + time : '', via]);
+    var rs = tabOf_(ss, BS.rsvp, BS.rhead);
+    var hc = rs.getRange(1, BS.rhead.length);
+    if (String(hc.getValue()).trim() === '') hc.setValue(BS.rhead[BS.rhead.length - 1]);   // 옛 탭에 9번째 머리 글자
+    rs.appendRow([new Date(), code, listed, name, phone, attend, time ? "'" + time : '', via, attend === 'Y' ? 'Y' : '']);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   var synced = false;
