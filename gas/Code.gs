@@ -6,7 +6,7 @@
  *  - 대시보드              → doGet  action=list     : 명단 + 회신 전체 (관리자 토큰)
  *  - 대시보드              → doPost action=set      : 담당자가 DM으로 받은 회신을 직접 표시 (관리자 토큰)
  *  - 이 PC 스크립트        → doPost action=import   : 명단 넣기/바꾸기 (관리자 토큰) + 마케팅팀 시트에 개인 링크 쓰기
- *  [브리즈 서울 12.23 — ev=bs]
+ *  [브리즈서울 12.23 — ev=bs]
  *  - 같은 action(guest · rsvp · list · import · purgeTest)에 ev=bs 를 붙인다.
  *  - 회신 = 참석/미참석 · 방문 시간(30분 단위) · 이름 · 연락처. 비공개 시트 「회신_BS1223」에 쌓고,
  *    마케팅팀 시트 「브리즈서울(12/23)」 탭의 같은 줄(URL로 찾음) 「초대장 링크」 오른쪽 네 칸
@@ -124,7 +124,7 @@ function rsvps_(ss) {
   });
 }
 
-/** 브리즈 서울 회신(연락처는 빼고 돌려준다) */
+/** 브리즈서울 회신(연락처는 빼고 돌려준다) */
 function rsvpsBs_(ss) {
   var sh = ss.getSheetByName(BS.rsvp);
   if (!sh) return [];
@@ -340,7 +340,7 @@ function checkMkt() {
   Logger.log('머리줄 ' + (m.head + 1) + '행, 열(0부터) ' + JSON.stringify(m.col));
 }
 
-/* ---------- 브리즈 서울 12.23 (ev=bs) ---------- */
+/* ---------- 브리즈서울 12.23 (ev=bs) ---------- */
 
 function saveBs_(ss, b) {
   var attend = b.attend === 'Y' ? 'Y' : b.attend === 'N' ? 'N' : '';
